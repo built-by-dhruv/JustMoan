@@ -2,7 +2,7 @@
 
 You can use and modify the JustMoan app code. Third-party components retain their own licenses.
 
-Download the [source ZIP](https://github.com/built-by-dhruv/JustMoan/archive/refs/heads/main.zip) or clone the repository. Run commands from its root. You need Python 3.9 or newer, curl and stable Rust with Cargo. The website and README work without any speech files.
+Clone the repository with `git clone https://github.com/built-by-dhruv/JustMoan.git`. Run commands from its root. You need Python 3.9 or newer, curl and stable Rust with Cargo. The website and README work without any speech files.
 
 ## Windows x64
 
@@ -15,6 +15,10 @@ python fetch_models.py
 ```
 
 Edit the Windows app in [main.cpp](main.cpp), its layout in [design.h](design.h), settings in [controls.h](controls.h) and updates in [updates.h](updates.h). Run the build again after changes.
+
+### Build the Windows installer
+
+Install [Inno Setup 6](https://jrsoftware.org/isdl.php) and run `python package.py win` after building the app. Share **dist/JustMoan-Setup.exe** with users. It includes the speech files and creates desktop and Start Menu shortcuts. The separate JustMoan.exe is the update payload.
 
 ## Linux x64
 

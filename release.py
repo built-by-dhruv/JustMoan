@@ -35,13 +35,13 @@ def main(version):
         p.write_bytes(text.encode())
     run("cmd.exe","/c","build.cmd")
     run("cmd.exe","/c","build-linux.cmd")
-    run(sys.executable,"package.py","models","win","linux")
-    paths = [Path("dist") / n for n in ("JustMoan.exe","JustMoan-Windows-x64.zip","JustMoan-Linux-x64.tar.gz")]
+    run(sys.executable,"package.py","win","linux")
+    paths = [Path("dist") / n for n in ("JustMoan.exe","JustMoan-Setup.exe","JustMoan-Linux-x64.tar.gz")]
     with tarfile.open(paths[2]) as archive:
         for name in ("JustMoan","dictate","JustMoan.png","model.bin","hindi.bin","vad.bin"):
             archive.getmember("JustMoan/"+name)
     run("gh","release","create","v"+version,*map(str,paths),"-R",repo,"--draft","--title","JustMoan "+version,
-        "--notes","Choose the Windows ZIP or Linux archive. The standalone EXE is for updates only.")
+        "--notes","Windows users should open JustMoan-Setup.exe and click Install. Linux users should extract the Linux archive. JustMoan.exe is for automatic updates only.")
     drafts = json.loads(subprocess.check_output(["gh","api",f"repos/{repo}/releases"]))
     verify(next(r["assets"] for r in drafts if r["tag_name"]=="v"+version),paths)
 
