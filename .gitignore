@@ -1,0 +1,10 @@
+.tools/
+*.zip
+bin/*.exe
+engine/target/
+
+dist/
+bin/*.bin
+bin/languages/
+*.tar.gz
+__pycache__/

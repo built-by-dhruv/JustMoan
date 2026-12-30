@@ -1,0 +1,205 @@
+#!/usr/bin/env python3
+import hashlib
+import json
+import os
+from pathlib import Path
+import queue
+import re
+import shutil
+import subprocess
+import tarfile
+import tempfile
+import threading
+import tkinter as tk
+from tkinter import ttk
+from urllib.request import urlopen
+
+VERSION = "1.0.0"
+BASE = Path(__file__).resolve().parent
+os.chdir(BASE)
+PREF = Path.home() / ".config/justmoan/automatic-updates"
+LANGS = {"English":"en", "Español":"es", "Italiano":"it", "Português":"pt",
+         "हिन्दी":"hi-Deva", "मराठी":"mr-Deva", "اردو":"ur"}
+events = queue.Queue()
+mic = None
+checking = False
+
+
+def fetch_update():
+    with urlopen("https://api.github.com/repositories/1517823340/releases/latest", timeout=15) as r:
+        release = json.load(r)
+    tag = release["tag_name"]
+    if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
+        raise ValueError()
+    if tuple(map(int, tag[1:].split("."))) <= tuple(map(int, VERSION.split("."))):
+        return "You're up to date."
+    name = "JustMoan-Linux-x64.tar.gz"
+    asset = next(a for a in release["assets"] if a["name"] == name)
+    url = f"https://github.com/built-by-dhruv/JustMoan/releases/download/{tag}/{name}"
+    if asset["browser_download_url"] != url or asset["size"] > 150_000_000:
+        raise ValueError()
+    with tempfile.TemporaryDirectory(dir=BASE) as folder:
+        archive = Path(folder) / name
+        digest = hashlib.sha256()
+        with urlopen(url, timeout=45) as response, archive.open("wb") as out:
+            while block := response.read(262144):
+                if out.tell() + len(block) > asset["size"]:
+                    raise ValueError()
+                digest.update(block)
+                out.write(block)
+        if "sha256:" + digest.hexdigest() != asset["digest"]:
+            raise ValueError()
+        with tarfile.open(archive, "r:gz") as pack:
+            for file in ("dictate", "JustMoan"):
+                member = pack.getmember("JustMoan/" + file)
+                if not member.isfile() or member.size > 64_000_000:
+                    raise ValueError()
+                target = Path(folder) / file
+                with pack.extractfile(member) as src, target.open("wb") as out:
+                    shutil.copyfileobj(src, out)
+                target.chmod(0o755)
+        if PREF.exists():
+            os.replace(Path(folder)/"dictate", BASE/"dictate")
+            os.replace(Path(folder)/"JustMoan", BASE/"JustMoan")
+            return "Update ready. Reopen JustMoan."
+    return ""
+
+
+def check():
+    global checking
+    if checking or not PREF.exists():
+        return
+    checking = True
+    update_note.set("Checking GitHub…")
+    def run():
+        try:
+            msg = fetch_update()
+        except Exception:
+            msg = "Update unavailable. Will retry later."
+        events.put(("update", msg))
+    threading.Thread(target=run, daemon=True).start()
+
+
+def daily():
+    check()
+    root.after(86400000, daily)
+
+
+def preference():
+    try:
+        if enabled.get():
+            PREF.parent.mkdir(exist_ok=True, parents=True)
+            PREF.touch()
+            check()
+        else:
+            PREF.unlink(missing_ok=True)
+            update_note.set("")
+    except OSError:
+        enabled.set(PREF.exists())
+        update_note.set("Could not save preference.")
+
+
+def listen():
+    global mic, stopped
+    if mic is not None:
+        stopped.set()
+        if mic.poll() is None:
+            mic.terminate()
+        button.config(state="disabled")
+        status.set("Finishing…")
+        return
+    stopped = threading.Event()
+    lang = LANGS[choice.get()]
+    model = "model.bin" if lang in ("en","es","it","pt") else "hindi.bin"
+    try:
+        mic = subprocess.Popen(["arecord","-q","-t","raw","-f","S16_LE","-r","16000","-c","1"],
+                               stdout=subprocess.PIPE)
+        decoder = subprocess.Popen(["./dictate",model,lang], stdin=mic.stdout,
+                                   stdout=subprocess.PIPE, encoding="utf8")
+    except OSError:
+        if mic:
+            mic.terminate()
+            mic.wait()
+            mic = None
+        status.set("Check that alsa-utils is installed and dictate can run.")
+        return
+    mic.stdout.close()
+    status.set("Listening…")
+    choice.config(state="disabled")
+    button.config(text="Stop")
+    def read():
+        for line in decoder.stdout:
+            events.put(("words", line.strip()))
+        code = decoder.wait()
+        if mic.poll() is None:
+            mic.terminate()
+        rc = mic.wait()
+        events.put(("end", "Check your microphone and speech files." if code or rc not in (0,-15,1)
+                    or not stopped.is_set() else "Ready"))
+    threading.Thread(target=read, daemon=True).start()
+
+
+def pump():
+    global mic, checking
+    while not events.empty():
+        kind, value = events.get()
+        if kind == "words":
+            box.insert("end", value+" ")
+            box.see("end")
+        elif kind == "update":
+            checking = False
+            if enabled.get():
+                update_note.set(value)
+        else:
+            mic = None
+            status.set(value)
+            button.config(text="Start dictation", state="normal")
+            choice.config(state="readonly")
+    root.after(75, pump)
+
+
+def copy():
+    root.clipboard_clear()
+    root.clipboard_append(box.get("1.0","end-1c").strip())
+    status.set("Copied. Paste with Ctrl + V.")
+
+
+def close():
+    if mic is not None and mic.poll() is None:
+        mic.terminate()
+    root.destroy()
+
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    icon = tk.PhotoImage(file="JustMoan.png")
+    root.iconphoto(True, icon)
+    root.title("JustMoan")
+    root.configure(bg="#102629")
+    frame = tk.Frame(root, bg="#102629", padx=26, pady=24)
+    frame.pack(fill="both", expand=True)
+    def label(**kw):
+        tk.Label(frame,bg="#102629",fg="#99efd4",**kw).pack(anchor="w",pady=5)
+    label(text="Just Moan to your computer",font=("Sans",19,"bold"))
+    choice = ttk.Combobox(frame, values=list(LANGS), state="readonly")
+    choice.current(0)
+    choice.pack(anchor="w", pady=10)
+    box = tk.Text(frame, width=46, height=10, wrap="word", font=("Sans",13),
+                  padx=14,pady=14,undo=True, bg="#f5faf5",relief="flat")
+    box.pack(fill="both", expand=True)
+    status = tk.StringVar(value="Ready")
+    label(textvariable=status)
+    row = tk.Frame(frame,bg="#102629")
+    row.pack(fill="x",pady=6)
+    button = ttk.Button(row,text="Start dictation",command=listen)
+    button.pack(side="left")
+    ttk.Button(row,text="Copy text",command=copy).pack(side="right")
+    enabled = tk.BooleanVar(value=PREF.exists())
+    tk.Checkbutton(frame,text="Automatic updates   ·   v"+VERSION,variable=enabled,
+                   bg="#102629",fg="white",selectcolor="#102629",command=preference).pack(anchor="w")
+    update_note = tk.StringVar()
+    label(textvariable=update_note)
+    root.protocol("WM_DELETE_WINDOW", close)
+    daily()
+    pump()
+    root.mainloop()
