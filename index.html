@@ -23,26 +23,26 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(48px,6.4vw,84px);line-height:1;letter-spa
 h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.055em;line-height:1.1;margin:54px 0 26px}.steps{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 article{padding:30px;border:1px solid #d9ded2;border-radius:22px;background:#fffef9}h3{font-size:24px;letter-spacing:-1px}
 small{font-size:14px;color:#526965}ol{padding-left:22px;margin-bottom:0}li{padding-left:6px;margin-top:10px}li::marker{color:#226a59;font-weight:bold}
-details{padding:16px 0;border-bottom:1px solid #d5dbcf}summary{font-weight:650;cursor:pointer}details p{padding:12px 0;max-width:760px}code{overflow-wrap:anywhere}
+#start{margin-top:32px}.steps{margin-top:18px}details{padding:16px 0;border-bottom:1px solid #d5dbcf}summary{font-weight:650;cursor:pointer}details p{padding:12px 0;max-width:760px}code{overflow-wrap:anywhere}
 footer{padding:36px 0;flex-wrap:wrap}#pending{padding-top:10px;color:#fff;font-size:14px}
 @media(max-width:850px){.hero,.steps{grid-template-columns:1fr}.hero{gap:24px}.demo{max-width:420px;width:95%;margin:auto}.hero p{font-size:17px}.brand{font-size:19px}.btn{width:100%;text-align:center}article{padding:22px}.wave{gap:3px}.paper{padding:22px}.hero{border-radius:24px}header{padding:18px 0}}
 </style>
 </head>
 <body>
-<header><div class="brand"><img src="JustMoan.png" alt="" width="42" height="42">JustMoan</div><a href="#start">How to use it ↓</a></header>
+<header><div class="brand"><img src="JustMoan.png" alt="" width="42" height="42">JustMoan</div><a href="#start">Quick start ↓</a></header>
 <main>
 <section class="hero">
 <div><h1><span>Just Moan</span>to your computer</h1>
-<p>Turn your voice into messages, notes and drafts. Works offline. No account needed.</p>
+<p>Speak. Watch your words appear. Even offline.</p>
 <div class="actions">
-<a class="btn" data-file="JustMoan-Windows-x64.zip" aria-disabled="true">↓ Windows</a>
-<a class="btn" data-file="JustMoan-Linux-x64.tar.gz" aria-disabled="true">↓ Linux</a>
+<a class="btn" href="https://github.com/built-by-dhruv/JustMoan/releases/latest/download/JustMoan-Windows-x64.zip">↓ Windows</a>
+<a class="btn" href="https://github.com/built-by-dhruv/JustMoan/releases/latest/download/JustMoan-Linux-x64.tar.gz">↓ Linux</a>
 </div>
-<div id="pending" role="status">The first release is uploading. Downloads will appear here.</div>
+<div id="pending" role="status">Windows 10/11 &amp; Linux · 64-bit</div>
 </div>
 <div class="demo" aria-label="An example of a dictated note"><div class="paper"><div class="top">My notes <span class="dots">•••</span></div><div class="phrase">Pick up fresh basil on the way home. We’re making pizza tonight.</div></div><div class="wave" aria-hidden="true"></div></div>
 </section>
-<h2 id="start">Your first sentence</h2>
+<details id="start"><summary>How do I get started?</summary>
 <div class="steps">
 <article><h3>Windows</h3><small>Windows 10 or 11 · Intel or AMD 64-bit · 1.43 GB</small>
 <ol><li>Right-click the downloaded ZIP and choose <b>Extract All</b>.</li>
@@ -52,8 +52,7 @@ footer{padding:36px 0;flex-wrap:wrap}#pending{padding-top:10px;color:#fff;font-s
 <ol><li>Extract the downloaded archive and open the <b>JustMoan</b> folder.</li>
 <li>Right-click <b>JustMoan</b> and choose <b>Run as a Program</b>.</li>
 <li>Choose your language, click <b>Start dictation</b> and speak. Click <b>Stop</b>, then <b>Copy text</b>. Paste it wherever you like.</li></ol></article>
-</div>
-<h2>Good to know</h2>
+</div></details>
 <details><summary>Where does my voice go?</summary><p>Your computer turns your speech into text locally. Windows keeps an encrypted transcript you can delete from Learn. On Linux, copy your text before closing the window.</p></details>
 <details><summary>Which languages can I speak?</summary><p>Windows includes 94 choices, including Hindi and Hinglish. Linux includes English, Spanish, Italian, Portuguese, Hindi, Marathi and Urdu.</p></details>
 <details><summary>How do I get updates?</summary><p>Turn on <b>Automatic updates</b> in JustMoan’s Windows settings or below the Linux text box. The app checks GitHub when it opens and once a day. Reopen it after an update to use the new version.</p></details>
@@ -61,6 +60,8 @@ footer{padding:36px 0;flex-wrap:wrap}#pending{padding-top:10px;color:#fff;font-s
 </main>
 <footer><span>JustMoan · Made for offline dictation</span><a href="https://github.com/built-by-dhruv/JustMoan">Help and releases ↗</a></footer>
 <script>
+document.querySelector('a[href="#start"]').addEventListener('click',()=>document.querySelector('#start').open=true)
+if(location.hash==='#start')document.querySelector('#start').open=true
 for(const height of [6,10,20,13,30,41,21,10,16,24,12,28,40,18,32,26,9,13,25,36,19,12,22,8,5]){
  const bar=document.createElement('i');bar.style.height=height+'px';document.querySelector('.wave').append(bar)
 }
