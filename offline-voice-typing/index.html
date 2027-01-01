@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to type with your voice offline on Windows and Linux</title>
+<meta name="description" content="Try offline dictation with JustMoan, fix misheard names on Windows and copy a transcript on Linux. Includes a quick test with Wi-Fi turned off.">
+<link rel="canonical" href="https://built-by-dhruv.github.io/JustMoan/offline-voice-typing/">
+<meta property="og:url" content="https://built-by-dhruv.github.io/JustMoan/offline-voice-typing/">
+<meta property="og:title" content="How to type with your voice offline on Windows and Linux">
+<meta property="og:description" content="Try offline dictation with JustMoan, fix misheard names on Windows and copy a transcript on Linux. Includes a quick test with Wi-Fi turned off.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://built-by-dhruv.github.io/JustMoan/assets/demo-poster.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/JustMoan.png">
+<style>
+body{background:#f8f8ef;color:#102629;font:clamp(17px,2vw,19px)/1.65 system-ui,sans-serif;margin:0}
+main,nav{width:min(90%,730px);margin:auto}nav{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid #ccd4c9;font-size:16px}
+a{color:#14594c;text-underline-offset:4px}h1,h2{line-height:1.1;letter-spacing:-.04em}h1{font-size:clamp(37px,6vw,61px);margin:.5em 0}h2{margin:1.6em 0 .6em;font-size:1.55em}small{display:block;margin-top:36px;color:#406259}
+aside{background:#102629;color:#f8f8ef;padding:24px;border-radius:18px;margin:28px 0}aside b,aside a{color:#86efcb}img{width:100%;display:block;border-radius:14px}li{margin:.5em 0}code,kbd{background:#e3e9df;padding:3px 6px;border-radius:4px;overflow-wrap:anywhere}footer{border-top:1px solid #ccd4c9;padding:24px 0 60px;margin-top:36px;font-size:16px}
+</style></head><body>
+<nav><a href="../"><b>← JustMoan</b></a><a href="../#demo">Watch the 7s demo</a></nav>
+<main><article>
+<small>FIELD GUIDE &nbsp; / &nbsp; By Dhruv Vaishnav, creator of JustMoan</small>
+<h1>How to type with your voice offline on Windows and Linux</h1>
+<p>Open a blank note, turn off Wi-Fi and say “Send the revised proposal to Myra on Friday.” Can you get that sentence into the note? And if the software hears “my era,” can you teach it the spelling?</p>
+<p>I built JustMoan around local speech recognition. If you’re looking for a Wispr Flow alternative, the biggest difference between the two JustMoan editions is where your words land. Windows types at your cursor. Linux gives you a transcript to copy.</p>
+<aside><b>Before you disconnect</b><br>Download the <a href="https://github.com/built-by-dhruv/JustMoan/releases/latest/download/JustMoan-Setup.exe">Windows installer</a> or the <a href="https://github.com/built-by-dhruv/JustMoan/releases/latest/download/JustMoan-Linux-x64.tar.gz">Linux archive</a>. Both downloads are for x64 computers. Finish setup and check your microphone first.</aside>
+<h2>Windows · Dictate into a blank note</h2>
+<ol><li>Run <strong>JustMoan-Setup.exe</strong>, click <strong>Install</strong> and choose a language. If you speak Hindi and want Roman letters, try Hinglish.</li>
+<li>Disconnect from the network, including Ethernet if connected. Open Notepad and click in the blank document.</li>
+<li>Press <kbd>Ctrl + Alt + O</kbd>. Wait for <strong>Listening</strong>, say the sentence and press the shortcut again.</li></ol>
+<p>If the text lands in Notepad, try the same shortcut in an email draft. Check the names and dates before sending.</p>
+<h2>Fix a name once, then test it again</h2>
+<p>On Windows, open <strong>Learn</strong> using the graduation cap. Find the transcript and change just the misheard part. Keeping the edit short helps JustMoan identify which words to replace.</p>
+<img src="../assets/learn.svg" alt="Example correction from Send it to my era to Send it to Myra">
+<p>Press <strong>Enter</strong> and look for “Saved and learned.” Now dictate a different sentence, such as “Ask Myra for the invoice.” Check the spelling in the new note. Editing a transcript won’t change text you already pasted or sent.</p>
+<h2>Linux · Make a transcript and paste it</h2>
+<p>Extract the archive and open the JustMoan folder. You’ll need Python 3.9 or newer, Tk and ALSA recording tools. On Ubuntu or Debian you can install the latter two before disconnecting with <code>sudo apt install python3-tk alsa-utils</code>.</p>
+<p>Right-click <strong>JustMoan</strong> and choose <strong>Run as a Program</strong>, or run <code>./JustMoan</code> from that folder. Pick a language, disconnect and click <strong>Start dictation</strong>. Say the sentence, click <strong>Stop</strong>, then <strong>Copy text</strong>. Paste into your editor before closing the window. The Windows dictionary and global shortcut aren’t available on Linux.</p>
+<h2>What does the offline test tell you?</h2>
+<p>A successful test shows that dictation works without a connection. TinyASR processes speech on your computer. Windows also saves encrypted transcripts locally, which you can delete in Learn. When enabled, automatic updates check GitHub. And once you paste words into a cloud document, that app’s sync settings apply.</p>
+<p><a href="../#demo">Watch the Windows demo</a> or <a href="https://github.com/built-by-dhruv/JustMoan/blob/main/docs/BUILD.md">inspect the code and build instructions</a>.</p>
+</article><footer>Did a step fail? <a href="https://github.com/built-by-dhruv/JustMoan/issues">Report an issue</a> with your operating system and the step that failed. Leave private transcripts out.</footer></main></body></html>

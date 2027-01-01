@@ -54,6 +54,6 @@ If you're looking for a Wispr Flow alternative that works offline, here's what e
 
 **Privacy** · Your voice stays on your computer. Windows saves encrypted transcripts you can delete in **Learn**. On Linux, copy your text before closing the window. Optional updates contact GitHub.
 
-[Build from source](docs/BUILD.md) · [Release notes](https://github.com/built-by-dhruv/JustMoan/releases) · [Report a problem](https://github.com/built-by-dhruv/JustMoan/issues)
+[Offline dictation guide](https://built-by-dhruv.github.io/JustMoan/offline-voice-typing/) · [Build from source](docs/BUILD.md) · [Release notes](https://github.com/built-by-dhruv/JustMoan/releases) · [Report a problem](https://github.com/built-by-dhruv/JustMoan/issues)
 
 Powered by [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR). Thanks to Puvol Dhruv for the speech model.
