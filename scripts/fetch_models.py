@@ -9,11 +9,11 @@ import shutil
 import subprocess
 import tempfile
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 BIN = ROOT / "bin"
 BASE = "https://huggingface.co/TelegramMessenger/TinyASR/resolve/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239/models/"
 CORE = {"en-es-it-pt.tzf.gz": "model.bin", "hi-mr-ur.tzf.gz": "hindi.bin", "silero_vad.onnx.gz": "vad.bin"}
-HASHES = json.loads((ROOT/"models.json").read_text())
+HASHES = json.loads((ROOT/"scripts/models.json").read_text())
 
 
 def valid(path, expected):

@@ -1,6 +1,6 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0.."
 if exist ".tools\cargo\bin\cargo.exe" (
 set "CARGO_HOME=%cd%\.tools\cargo"
 set "RUSTUP_HOME=%cd%\.tools\rustup"

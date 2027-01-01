@@ -20,9 +20,9 @@ DisableWelcomePage=yes
 DisableFinishedPage=yes
 DisableReadyPage=no
 WizardStyle=modern
-OutputDir=dist
+OutputDir=..\dist
 OutputBaseFilename=JustMoan-Setup
-SetupIconFile=JustMoan.ico
+SetupIconFile=..\assets\JustMoan.ico
 UninstallDisplayIcon={app}\JustMoan.exe
 Compression=zip/1
 SolidCompression=no
@@ -31,12 +31,12 @@ RestartApplications=no
 AppMutex=Local\JustMoanDesktop
 
 [Files]
-Source: "bin\JustMoan.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "bin\model.bin"; DestDir: "{app}"; Flags: ignoreversion
-Source: "bin\hindi.bin"; DestDir: "{app}"; Flags: ignoreversion
-Source: "bin\vad.bin"; DestDir: "{app}"; Flags: ignoreversion
-Source: "bin\languages\*.bin"; DestDir: "{app}\languages"; Flags: ignoreversion
-Source: "bin\*-LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\bin\JustMoan.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\bin\model.bin"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\bin\hindi.bin"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\bin\vad.bin"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\bin\languages\*.bin"; DestDir: "{app}\languages"; Flags: ignoreversion
+Source: "..\bin\*-LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{userdesktop}\JustMoan"; Filename: "{app}\JustMoan.exe"; WorkingDir: "{app}"

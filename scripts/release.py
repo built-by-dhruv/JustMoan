@@ -27,15 +27,15 @@ def main(version):
     latest = json.loads(subprocess.check_output(["gh","api",f"repos/{repo}/releases/latest"]))
     if tuple(map(int, version.split("."))) <= tuple(map(int, latest["tag_name"][1:].split("."))):
         raise SystemExit("Choose a version higher than the latest release")
-    for file, prefix in [("updates.h",'constexpr wchar_t version[]=L"'),("linux/JustMoan",'VERSION = "')]:
+    for file, prefix in [("windows/updates.h",'constexpr wchar_t version[]=L"'),("linux/JustMoan",'VERSION = "')]:
         p = Path(file)
         text, count = re.subn(re.escape(prefix)+r'[0-9.]+",?',prefix+version+'"',p.read_text(encoding="utf8"))
         if count != 1:
             raise RuntimeError("Version marker missing in "+file)
         p.write_bytes(text.encode())
-    run("cmd.exe","/c","build.cmd")
-    run("cmd.exe","/c","build-linux.cmd")
-    run(sys.executable,"package.py","win","linux")
+    run("cmd.exe","/c",r"scripts\build.cmd")
+    run("cmd.exe","/c",r"scripts\build-linux.cmd")
+    run(sys.executable,"scripts/package.py","win","linux")
     paths = [Path("dist") / n for n in ("JustMoan.exe","JustMoan-Setup.exe","JustMoan-Linux-x64.tar.gz")]
     with tarfile.open(paths[2]) as archive:
         for name in ("JustMoan","dictate","JustMoan.png","model.bin","hindi.bin","vad.bin"):
