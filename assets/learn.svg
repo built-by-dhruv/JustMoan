@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 154" role="img" aria-label="Example of correcting a name in Learn">
+  <rect width="900" height="154" rx="20" fill="#141823"/>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <g font-size="16" font-weight="bold" letter-spacing="2">
+      <text x="38" y="51" fill="#c0c8da">BEFORE</text>
+      <text x="523" y="51" fill="#66e4bf">AFTER CORRECTION</text>
+    </g>
+    <g font-size="31" fill="#fafaff">
+      <text x="36" y="105">Send it to <tspan fill="#ffb49e">my era</tspan></text>
+      <text x="521" y="105">Send it to <tspan fill="#66e4bf" font-weight="bold">Myra</tspan></text>
+    </g>
+    <rect x="340" y="58" width="94" height="42" rx="9" stroke="#707c98" fill="#272f42"/>
+    <text x="387" y="86" text-anchor="middle" font-size="21" fill="white">Enter</text>
+    <path d="M450 79h40m-11-11 11 11-11 11" fill="none" stroke="#66e4bf" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
